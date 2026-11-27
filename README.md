@@ -13,7 +13,7 @@ A standalone Windows save editor, ship/quest unlocker, and active run trainer fo
 </div>
 
 > [!NOTE]
-> **Unofficial Fan Project (Provided As-Is):** I originally put this together casually with AI assistance for my own personal use, and since it turned out pretty handy I figured I'd share it in case other FTL: Multiverse players want to use it too. It probably won't be actively developed or maintained, so feel free to use it as-is or fork it if you want to tweak anything.
+> **Unofficial Fan Project (Provided As-Is):** I originally put this together casually with AI assistance for my own personal use, and since it turned out pretty handy I figured I'd share it in case other FTL: Multiverse players want to use it too. It probably won't be actively developed or maintained, so feel free to use it as-is or fork it if you want to tweak anything. It is currently fully functional and up-to-date with Multiverse 5.5.X as of 11/20/2026.
 
 ---
 
