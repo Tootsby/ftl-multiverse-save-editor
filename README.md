@@ -15,6 +15,9 @@
 
 </div>
 
+> [!NOTE]
+> **Personal Fan Project — Provided As-Is:** This is an unofficial fan tool casually vibe-coded with AI assistance for my own personal use. I found it helpful and wanted to share it in case other *FTL: Multiverse* players get use out of it too, but it may **not** be actively developed or maintained going forward. Feel free to use it as-is, fork it, or adapt it for your own setup!
+
 ---
 
 ## Download & First-Run Setup
@@ -124,6 +127,6 @@ cargo build --release
 
 ## License & Disclaimer
 
-- Released under the **[MIT License](LICENSE)**.
-- This is an **unofficial, non-commercial, open-source fan utility** and is not affiliated with or endorsed by Subset Games, the FTL: Multiverse team, The Renegade Collection authors, or the FTL: Hyperspace team.
+- Released under the **[MIT License](LICENSE)** — provided **as-is**, without warranty or guarantee of ongoing updates or support.
+- This is an **unofficial, non-commercial, open-source fan project** casually vibe-coded for personal use and shared with the community; it may not be actively maintained, and is **not affiliated with or endorsed by** Subset Games, the FTL: Multiverse team, The Renegade Collection authors, or the FTL: Hyperspace team.
 - **No copyrighted game files, mod archives, sprites, or in-game text are bundled** in this repository or in prebuilt releases. Users extract visual assets locally from their own legally owned copy of *FTL: Faster Than Light* and installed *FTL: Multiverse* mods.
