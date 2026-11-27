@@ -52,6 +52,14 @@ I know a lot of this can be done with the in-game console, but looking up intern
 - **Active Run Trainer (`hs_mv_continue.sav`):** Edit an ongoing run's ship name, difficulty, hull HP, scrap, fuel, missiles, drone parts, reactor power, and crew members (names, HP, skills, and mastery stars), with quick buttons like `+500 Scrap`, `Full Hull`, `Heal All Crew`, and `Max All Crew Skills`.
 - **Presets, JSON Snapshots & Backups:** Includes 6 quick progression presets, JSON export/import (merge or replace), adjustable UI scaling (`90%` to `150%`), and automatic timestamped save backups.
 
+## Screenshots
+
+### 18-Page Hangar & Ship Inspector
+![18-Page Ship Hangar and Inspector](docs/screenshot-hangar.png)
+
+### Questlines & Event Completion Unlocker
+![Questlines and Event Completion Rewards](docs/screenshot-quests.png)
+
 ### Safety Features
 - Keeps up to **100 automatic backups** for both `hs_mv_prof.sav` and `hs_mv_continue.sav`, with an in-app backup browser to restore any earlier copy in one click.
 - Warns you before saving if the game modified your save file on disk while the editor was open.
