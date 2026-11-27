@@ -17,6 +17,14 @@ A standalone Windows save editor, ship/quest unlocker, and active run trainer fo
 
 ---
 
+## Why I Made This
+
+I love FTL: Multiverse and have accidentally lost my save progress more than once after reformatting a PC or moving to a new machine. As much as I enjoy playing through the early game, sometimes I just want to get back some of the ships, quests, and boons I had already earned without starting completely from scratch.
+
+I know a lot of this can be done with the in-game console, but looking up internal IDs and typing commands always felt overwhelming and hard to wrap my head around. I wanted a simple visual way to browse the hangar, restore my unlocks, and back up my saves, so I built this app.
+
+---
+
 ## Download & First-Run Setup
 
 1. Download **`FTLMultiverseTrainer-v2.0.0-win64.zip`** from the **[Releases](../../releases)** page and unzip it wherever you like.
