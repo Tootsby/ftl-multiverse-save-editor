@@ -55,10 +55,10 @@ I know a lot of this can be done with the in-game console, but looking up intern
 ## Screenshots
 
 ### 18-Page Hangar & Ship Inspector
-![18-Page Ship Hangar and Inspector](docs/screenshot-hangar.png)
+![18-Page Ship Hangar and Inspector](docs/Screenshot-Hangar.png)
 
 ### Questlines & Event Completion Unlocker
-![Questlines and Event Completion Rewards](docs/screenshot-quests.png)
+![Questlines and Event Completion Rewards](docs/Screenshot-Quests.png)
 
 ### Safety Features
 - Keeps up to **100 automatic backups** for both `hs_mv_prof.sav` and `hs_mv_continue.sav`, with an in-app backup browser to restore any earlier copy in one click.
