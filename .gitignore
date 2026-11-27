@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+
+# Prebuilt release executable & archives (distribute via GitHub Releases, not git history)
+FTLMultiverseTrainer.exe
+*.zip
+
+# Personal save files & backups (DO NOT COMMIT)
+*.sav
+*.sav.bak
+*.sav.tmp
+
+# Locally extracted copyrighted game/mod sprites, catalog JSON, and user settings
+app/assets/
+app/ships_data.json
+app/trainer_settings.json
+

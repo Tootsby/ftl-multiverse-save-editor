@@ -1,0 +1,26 @@
+[package]
+name = "ftl-multiverse-trainer"
+version = "2.0.0"
+edition = "2021"
+description = "Native Windows Save Editor, Questline Unlocker & Active Run Trainer for FTL: Multiverse 5.5.1 + TRC 2.6"
+
+[[bin]]
+name = "FTLMultiverseTrainer"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+indexmap = { version = "2.7", features = ["serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+regex = "1.11"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
