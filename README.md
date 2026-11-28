@@ -27,7 +27,7 @@ I know a lot of this can be done with the in-game console, but looking up intern
 
 ## Download & First-Run Setup
 
-1. Download **`FTLMultiverseTrainer-v2.0.0-win64.zip`** from the **[Releases](../../releases)** page and unzip it wherever you like.
+1. Download **`FTLMultiverseTrainer-v2.1.0-win64.zip`** from the **[Releases](../../releases)** page and unzip it wherever you like.
 2. Run **`FTLMultiverseTrainer.exe`**. No extra runtimes or installers are needed.
 3. On first launch, the app will look for your FTL: Multiverse `mods` folder so it can pull ship sprites, icons, and unlock info directly from your own installed mod files (works both with and without The Renegade Collection).
    - If it doesn't detect your install automatically, click **Browse for FTL / Mods Folder...** and select either your FTL folder or its `mods` subfolder. Common locations on Windows include:
@@ -50,7 +50,7 @@ I know a lot of this can be done with the in-game console, but looking up intern
 - **Renegades & Judges' Boons:** Toggle all 16 achievement and boon sections (276 items total), including Renegades, Loot Transports, and all 60 Judges' Boons.
 - **Career Stats & High Scores:** Edit lifetime stats, Crew Hall of Fame records, Global Top Scores, and Per-Ship High Scores, or add new high score entries.
 - **Active Run Trainer (`hs_mv_continue.sav`):** Edit an ongoing run's ship name, difficulty, hull HP, scrap, fuel, missiles, drone parts, reactor power, and crew members (names, HP, skills, and mastery stars), with quick buttons like `+500 Scrap`, `Full Hull`, `Heal All Crew`, and `Max All Crew Skills`.
-- **Presets, JSON Snapshots & Backups:** Includes 6 quick progression presets, JSON export/import (merge or replace), adjustable UI scaling (`90%` to `150%`), and automatic timestamped save backups.
+- **Presets, JSON Snapshots & Backups:** Includes 6 quick progression presets, JSON export/import (merge or replace), adjustable UI scaling (`80%` to `130%`), and automatic timestamped save backups.
 
 ## Screenshots
 
@@ -72,7 +72,7 @@ I know a lot of this can be done with the in-game console, but looking up intern
 | `←` / `→` | Previous / Next Hangar page |
 | `Ctrl + Z` | Undo last edit |
 | `Ctrl + S` | Backup & Save active profile (or active run on Tab 5) |
-| `Ctrl + =` / `Ctrl + -` / `Ctrl + 0` | Increase / decrease / reset UI scale (`115%`) |
+| `Ctrl + =` / `Ctrl + -` / `Ctrl + 0` | Increase / decrease / reset UI scale (`100%`) |
 | `Esc` | Close open popups |
 
 ---

@@ -118,7 +118,11 @@ fn render_quest_unlock_modal(app: &mut TrainerApp, ctx: &egui::Context) {
                 .max_height(list_h)
                 .auto_shrink([false, false])
                 .show(ui, |ui| {
-                    for reward in &mut modal.rewards {
+                    let row_outer_w = (ui.available_width() - 12.0).max(320.0);
+                    for (idx, reward) in modal.rewards.iter_mut().enumerate() {
+                        if idx > 0 {
+                            ui.add_space(6.0);
+                        }
                         let border_c = if reward.checked {
                             if reward.is_cascade_style {
                                 ACCENT_AMBER
@@ -128,6 +132,8 @@ fn render_quest_unlock_modal(app: &mut TrainerApp, ctx: &egui::Context) {
                         } else {
                             BORDER_MUTED
                         };
+                        let prev_checked = reward.checked;
+                        let mut cb_clicked = false;
                         let row_resp = Frame::NONE
                             .fill(if reward.checked {
                                 Color32::from_rgb(13, 28, 25)
@@ -136,11 +142,15 @@ fn render_quest_unlock_modal(app: &mut TrainerApp, ctx: &egui::Context) {
                             })
                             .stroke(Stroke::new(1.2_f32, border_c))
                             .corner_radius(CornerRadius::same(4))
-                            .inner_margin(Margin::same(8))
+                            .inner_margin(Margin::symmetric(10, 8))
                             .show(ui, |ui| {
-                                ui.set_width(ui.available_width());
+                                ui.set_min_width((row_outer_w - 20.0).max(280.0));
+                                ui.set_max_width((row_outer_w - 20.0).max(280.0));
                                 ui.horizontal(|ui| {
-                                    ui.checkbox(&mut reward.checked, "");
+                                    let cb_resp = ui.checkbox(&mut reward.checked, "");
+                                    if cb_resp.clicked() || cb_resp.changed() {
+                                        cb_clicked = true;
+                                    }
                                     if app
                                         .textures
                                         .draw_fitted(
@@ -159,7 +169,7 @@ fn render_quest_unlock_modal(app: &mut TrainerApp, ctx: &egui::Context) {
                                         );
                                     }
                                     ui.vertical(|ui| {
-                                        ui.set_max_width(450.0);
+                                        ui.set_max_width(430.0);
                                         ui.label(
                                             RichText::new(&reward.title)
                                                 .size(12.5)
@@ -193,7 +203,10 @@ fn render_quest_unlock_modal(app: &mut TrainerApp, ctx: &egui::Context) {
                             .response
                             .interact(Sense::click());
 
-                        if row_resp.clicked() {
+                        if row_resp.hovered() {
+                            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                        }
+                        if row_resp.clicked() && !cb_clicked && reward.checked == prev_checked {
                             reward.checked = !reward.checked;
                         }
                     }

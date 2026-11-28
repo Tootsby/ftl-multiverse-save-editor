@@ -107,18 +107,29 @@ pub struct ContinueUndoSnapshot {
     pub was_dirty: bool,
 }
 
+/// Physical egui zoom factor corresponding to "100%" in the UI Scale dropdown.
+pub const BASE_ZOOM_MULTIPLIER: f32 = 1.15;
+const CURRENT_SCALE_VERSION: u8 = 1;
+
+fn legacy_scale_version_zero() -> u8 {
+    0
+}
+
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct TrainerSettings {
     pub ui_scale: f32,
     pub mods_dir: Option<String>,
+    #[serde(default = "legacy_scale_version_zero")]
+    pub scale_version: u8,
 }
 
 impl Default for TrainerSettings {
     fn default() -> Self {
         Self {
-            ui_scale: 1.15,
+            ui_scale: 1.0,
             mods_dir: None,
+            scale_version: CURRENT_SCALE_VERSION,
         }
     }
 }
@@ -211,8 +222,15 @@ pub struct TrainerApp {
 
 impl TrainerApp {
     pub fn new(cc: &eframe::CreationContext<'_>, paths: SavePaths) -> Result<Self, String> {
-        let settings = load_trainer_settings(&paths.app_root);
-        let ui_scale = settings.ui_scale.clamp(0.85, 1.60);
+        let mut settings = load_trainer_settings(&paths.app_root);
+        let migrated_scale = settings.scale_version < CURRENT_SCALE_VERSION;
+        if migrated_scale {
+            // Migrate legacy pre-rebase scale (where 1.15 was default) into the new 1.00 = 100% baseline
+            settings.ui_scale = ((settings.ui_scale / BASE_ZOOM_MULTIPLIER) * 100.0).round() / 100.0;
+            settings.scale_version = CURRENT_SCALE_VERSION;
+            save_trainer_settings(&paths.app_root, &settings);
+        }
+        let ui_scale = settings.ui_scale.clamp(0.80, 1.35);
         let saved_mods = settings.mods_dir.as_deref().map(Path::new);
         let mods_dir = discover_mods_dir(&paths.proj_root, saved_mods);
 
@@ -233,7 +251,7 @@ impl TrainerApp {
         // Apply theme, persisted UI scale, and multi-pass layout convergence BEFORE the first
         // frame ever paints so the window opens cleanly at final scale/widths with zero shuffle.
         apply_ftl_theme(&cc.egui_ctx);
-        cc.egui_ctx.set_zoom_factor(ui_scale);
+        cc.egui_ctx.set_zoom_factor(ui_scale * BASE_ZOOM_MULTIPLIER);
         cc.egui_ctx.options_mut(|o| {
             if let Some(passes) = std::num::NonZeroUsize::new(3) {
                 o.max_passes = passes;
@@ -347,12 +365,13 @@ impl TrainerApp {
                     .mods_dir
                     .as_ref()
                     .map(|p| p.to_string_lossy().to_string()),
+                scale_version: CURRENT_SCALE_VERSION,
             },
         );
     }
 
     pub fn set_ui_scale(&mut self, new_scale: f32) {
-        let clamped = (new_scale.clamp(0.90, 1.50) * 100.0).round() / 100.0;
+        let clamped = (new_scale.clamp(0.80, 1.35) * 100.0).round() / 100.0;
         if (self.ui_scale - clamped).abs() > 0.001 {
             self.ui_scale = clamped;
             self.persist_settings();
@@ -1700,7 +1719,7 @@ impl eframe::App for TrainerApp {
             self.theme_initialized = true;
         }
         if (self.applied_ui_scale - self.ui_scale).abs() > 0.001 {
-            ctx.set_zoom_factor(self.ui_scale);
+            ctx.set_zoom_factor(self.ui_scale * BASE_ZOOM_MULTIPLIER);
             self.applied_ui_scale = self.ui_scale;
         }
         self.textures.poll_uploads(ctx);
@@ -1751,7 +1770,7 @@ impl eframe::App for TrainerApp {
         } else if ctrl_minus && !typing {
             self.set_ui_scale(self.ui_scale - 0.05);
         } else if ctrl_zero && !typing {
-            self.set_ui_scale(1.15);
+            self.set_ui_scale(1.0);
         } else if esc && self.any_modal_open() {
             self.close_all_modals();
         } else if !typing && !self.any_modal_open() && self.active_tab == ActiveTab::Ships {
