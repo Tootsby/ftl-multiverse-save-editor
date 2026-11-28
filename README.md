@@ -27,8 +27,8 @@ I know a lot of this can be done with the in-game console, but looking up intern
 
 ## Download & First-Run Setup
 
-1. Download **`FTLMultiverseTrainer-v2.1.0-win64.zip`** from the **[Releases](../../releases)** page and unzip it wherever you like.
-2. Run **`FTLMultiverseTrainer.exe`**. No extra runtimes or installers are needed.
+1. Download **`FTLMultiverseSaveEditor-v2.1.1-win64.zip`** from the **[Releases](../../releases)** page and unzip it wherever you like.
+2. Run **`FTLMultiverseSaveEditor.exe`**. No extra runtimes or installers are needed.
 3. On first launch, the app will look for your FTL: Multiverse `mods` folder so it can pull ship sprites, icons, and unlock info directly from your own installed mod files (works both with and without The Renegade Collection).
    - If it doesn't detect your install automatically, click **Browse for FTL / Mods Folder...** and select either your FTL folder or its `mods` subfolder. Common locations on Windows include:
      - **Steam (default):** `C:\Program Files (x86)\Steam\steamapps\common\FTL Faster Than Light\mods`
@@ -37,9 +37,11 @@ I know a lot of this can be done with the in-game console, but looking up intern
      - **Epic Games:** `C:\Program Files\Epic Games\FTLFasterThanLight\mods`
 4. Click **Extract Assets & Launch Trainer** and you're ready to go.
 
-> [!TIP]
-> **Why does it ask for your `mods` folder on first launch?**
-> No game sprites, mod archives, or in-game text are included in this repo or release download. The app reads them locally from your own copy of FTL: Multiverse once and caches them next to the `.exe`.
+> [!NOTE]
+> **Windows SmartScreen / Unsigned App Note:** Because this is a free, unsigned indie tool, Windows SmartScreen may show a warning the first time you run a freshly downloaded release. Release binaries are compiled directly from this public repository using GitHub Actions (you can inspect the workflow and verify `SHA256SUMS.txt` on every release), or you can build it yourself from source with `cargo build --release`.
+
+### Why does it ask for your `mods` folder on first launch?
+No game sprites, mod archives, or in-game text are included in this repo or release download. The app reads them locally from your own copy of FTL: Multiverse once and caches them next to the `.exe`.
 
 ---
 

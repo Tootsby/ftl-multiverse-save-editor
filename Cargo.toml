@@ -1,11 +1,11 @@
 [package]
 name = "ftl-multiverse-trainer"
-version = "2.1.0"
+version = "2.1.1"
 edition = "2021"
-description = "Native Windows Save Editor, Questline Unlocker & Active Run Trainer for FTL: Multiverse 5.5.1 + TRC 2.6"
+description = "Native Windows Save Editor, Questline Unlocker & Active Run Trainer for FTL: Multiverse (+ TRC)"
 
 [[bin]]
-name = "FTLMultiverseTrainer"
+name = "FTLMultiverseSaveEditor"
 path = "src/main.rs"
 
 [dependencies]
@@ -19,8 +19,8 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 zip = { version = "2.2", default-features = false, features = ["deflate"] }
 regex = "1.11"
 
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
 [profile.release]
 opt-level = 3
-lto = "thin"
-strip = "symbols"
-codegen-units = 1

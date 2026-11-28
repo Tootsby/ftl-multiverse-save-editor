@@ -2,8 +2,10 @@
 /target/
 
 # Prebuilt release executable & archives (distribute via GitHub Releases, not git history)
+FTLMultiverseSaveEditor.exe
 FTLMultiverseTrainer.exe
 *.zip
+/dist/
 
 # Personal save files & backups (DO NOT COMMIT)
 *.sav
